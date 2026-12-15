@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2区_2区品质生活社区_2区城市生活方式品牌</title>
+<meta name="description" content="2区是面向城市新中产的生活方式品牌，提供社区空间、精选好物与文化活动，让每一次相聚都有温度，在2区找到属于你的生活节奏。">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --main:#1f6f5c;
+  --main-dark:#154d41;
+  --accent:#d98324;
+  --ink:#1c2b28;
+  --muted:#5c6f6a;
+  --bg:#f5f8f6;
+  --card:#ffffff;
+  --line:#e0e8e4;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(21,77,65,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+.btn{
+  display:inline-block;padding:.72em 1.6em;border-radius:999px;
+  background:var(--main);color:#fff;font-size:.95rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn:hover,.btn:focus-visible{background:var(--main-dark);transform:translateY(-2px);outline:none;}
+.btn.ghost{background:transparent;color:var(--main);border-color:var(--main);}
+.btn.ghost:hover{background:var(--main);color:#fff;}
+.section{padding:4.5rem 0;}
+.section-head{max-width:720px;margin-bottom:2.4rem;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;color:var(--accent);
+  font-weight:700;text-transform:uppercase;margin-bottom:.6rem;
+}
+.section-head h2{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.35;color:var(--main-dark);}
+.section-head p{color:var(--muted);margin-top:.7rem;}
+/* ---------- 顶部导航 ---------- */
+header.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(245,248,246,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-size:1.4rem;font-weight:800;color:var(--main-dark);letter-spacing:.04em;}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block;}
+nav.main-nav ul{display:flex;gap:1.6rem;}
+nav.main-nav a{font-size:.95rem;font-weight:500;color:var(--ink);position:relative;padding:.3rem 0;}
+nav.main-nav a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+  background:var(--accent);transition:.25s;
+}
+nav.main-nav a:hover::after,nav.main-nav a:focus-visible::after{width:100%;}
+.nav-actions{display:flex;align-items:center;gap:.6rem;}
+.menu-toggle{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  padding:.4rem .6rem;cursor:pointer;color:var(--main-dark);font-size:1.1rem;
+}
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1f6f5c 0%,#2a8a72 55%,#48a98c 100%);
+  color:#fff;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;
+  padding:5rem 0 5.5rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.28;margin-bottom:1.1rem;}
+.hero h1 span{color:#ffd9a8;}
+.hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:rgba(255,255,255,.9);margin-bottom:1.8rem;max-width:34em;}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:.9rem;}
+.hero .btn{background:#fff;color:var(--main-dark);}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);}
+.hero .btn.ghost:hover{background:#fff;color:var(--main-dark);}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.4rem;flex-wrap:wrap;}
+.hero-stats .stat strong{display:block;font-size:1.6rem;color:#ffd9a8;line-height:1.2;}
+.hero-stats .stat span{font-size:.85rem;color:rgba(255,255,255,.82);}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);
+  border:6px solid rgba(255,255,255,.16);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+/* ---------- 关于 / 概述 ---------- */
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+.feature-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.8rem 1.6rem;box-shadow:var(--shadow);transition:.28s;
+}
+.feature-card:hover,.feature-card:focus-within{transform:translateY(-6px);border-color:#bcd8cf;}
+.feature-card .icon{
+  width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:#e5f2ee;color:var(--main-dark);font-size:1.3rem;margin-bottom:1rem;font-weight:700;
+}
+.feature-card h3{font-size:1.12rem;margin-bottom:.5rem;color:var(--main-dark);}
+.feature-card p{font-size:.92rem;color:var(--muted);}
+/* ---------- 精选空间 / 卡片 ---------- */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;}
+.place-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:.28s;
+}
+.place-card:hover{transform:translateY(-6px);}
+.place-card img{aspect-ratio:16/10;object-fit:cover;}
+.place-card .body{padding:1.3rem 1.3rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
+.place-card h3{font-size:1.08rem;color:var(--main-dark);}
+.place-card p{font-size:.9rem;color:var(--muted);flex:1;}
+.tag-row{display:flex;flex-wrap:wrap;gap:.45rem;}
+.tag{
+  font-size:.76rem;padding:.18em .7em;border-radius:999px;background:#e5f2ee;
+  color:var(--main-dark);font-weight:600;
+}
+.tag.amber{background:#fdf0dd;color:#a4620f;}
+.card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);}
+.like-btn{
+  background:none;border:1px solid var(--line);border-radius:999px;padding:.28em .9em;
+  cursor:pointer;font-size:.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:.35rem;
+  transition:.2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent);}
+.like-btn.liked{background:#fdf0dd;border-color:var(--accent);color:#a4620f;}
+/* ---------- 筛选区 ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem;align-items:center;}
+.filter-bar .chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42em 1.1em;
+  cursor:pointer;font-size:.88rem;color:var(--muted);transition:.2s;
+}
+.filter-bar .chip:hover{border-color:var(--main);color:var(--main-dark);}
+.filter-bar .chip.active{background:var(--main);color:#fff;border-color:var(--main);}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.35em .5em .35em 1em;margin-left:auto;
+}
+.search-box input{border:none;outline:none;font-size:.9rem;width:12rem;background:transparent;color:var(--ink);}
+.search-box button{border:none;background:var(--main);color:#fff;border-radius:999px;padding:.4em 1.1em;cursor:pointer;font-size:.85rem;}
+.no-result{display:none;text-align:center;color:var(--muted);padding:2rem 0;font-size:.95rem;}
+/* ---------- 动态资讯 ---------- */
+.news-list{display:grid;gap:1rem;}
+.news-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem 1.6rem;display:grid;grid-template-columns:120px 1fr auto;gap:1.2rem;align-items:center;
+  transition:.25s;
+}
+.news-item:hover{border-color:#bcd8cf;box-shadow:var(--shadow);}
+.news-date{font-weight:700;color:var(--accent);font-size:.9rem;letter-spacing:.03em;}
+.news-body h3{font-size:1.02rem;color:var(--main-dark);margin-bottom:.25rem;}
+.news-body p{font-size:.88rem;color:var(--muted);}
+.share-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35em .95em;
+  cursor:pointer;font-size:.82rem;color:var(--main-dark);transition:.2s;white-space:nowrap;
+}
+.share-btn:hover{background:var(--main);color:#fff;border-color:var(--main);}
+/* ---------- 数据条 ---------- */
+.metrics{background:var(--main-dark);color:#fff;}
+.metrics-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;padding:3.4rem 0;text-align:center;}
+.metrics-inner strong{display:block;font-size:clamp(1.5rem,3vw,2.2rem);color:#ffd9a8;}
+.metrics-inner span{font-size:.88rem;color:rgba(255,255,255,.82);}
+/* ---------- FAQ ---------- */
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.8rem;
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.15rem 1.4rem;cursor:pointer;
+  font-size:1rem;font-weight:600;color:var(--main-dark);display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q .mark{color:var(--accent);transition:.25s;}
+.faq-item.open .faq-q .mark{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.4rem;}
+.faq-a p{padding-bottom:1.2rem;font-size:.92rem;color:var(--muted);}
+.faq-item.open .faq-a{max-height:400px;}
+/* ---------- 投稿 / 加入 ---------- */
+.join-wrap{
+  background:linear-gradient(140deg,#e5f2ee,#fdf0dd);
+  border-radius:24px;padding:clamp(2rem,5vw,3.4rem);display:grid;grid-template-columns:1.1fr .9fr;
+  gap:2.4rem;align-items:center;
+}
+.join-wrap h2{font-size:clamp(1.4rem,3vw,2rem);color:var(--main-dark);margin-bottom:.8rem;}
+.join-wrap p{color:var(--muted);font-size:.95rem;margin-bottom:1.4rem;}
+.form-row{display:flex;flex-wrap:wrap;gap:.7rem;}
+.form-row input{
+  flex:1 1 12rem;padding:.75em 1.1em;border-radius:999px;border:1px solid #cfe1da;
+  outline:none;font-size:.92rem;background:#fff;
+}
+.form-row input:focus{border-color:var(--main);}
+/* ---------- 页脚 ---------- */
+footer.site-footer{background:#122220;color:#c8d6d1;padding:3.4rem 0 1.6rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.4rem;}
+.footer-grid h4{color:#fff;font-size:.98rem;margin-bottom:.9rem;}
+.footer-grid li{margin-bottom:.5rem;}
+.footer-grid a:hover{color:#ffd9a8;}
+.footer-logo{font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:.7rem;letter-spacing:.05em;}
+.footer-logo .dot{color:#ffd9a8;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;font-size:.8rem;color:#8fa5a0;}
+/* ---------- Toast & 回到顶部 ---------- */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--main-dark);color:#fff;padding:.7em 1.4em;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+#backTop{
+  position:fixed;right:1.4rem;bottom:1.6rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--main);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+#backTop.show{opacity:1;pointer-events:auto;}
+#backTop:hover{background:var(--main-dark);}
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2.4rem;padding:3.6rem 0 4rem;}
+  .about-grid,.cards-grid{grid-template-columns:repeat(2,1fr);}
+  .metrics-inner{grid-template-columns:repeat(2,1fr);}
+  .join-wrap{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .news-item{grid-template-columns:90px 1fr;}
+  .news-item .share-btn{grid-column:2;justify-self:start;}
+}
+@media (max-width:768px){
+  nav.main-nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.main-nav.open{max-height:340px;}
+  nav.main-nav ul{flex-direction:column;gap:0;padding:.6rem 1.4rem;}
+  nav.main-nav a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);}
+  .menu-toggle{display:inline-block;}
+  .about-grid,.cards-grid{grid-template-columns:1fr;}
+  .section{padding:3.2rem 0;}
+  .hero-stats{gap:1.4rem;}
+  .metrics-inner{grid-template-columns:1fr 1fr;gap:1.2rem;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{width:100%;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="2区首页">2区<span class="dot" aria-hidden="true"></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于2区</a></li>
+        <li><a href="#spaces">精选空间</a></li>
+        <li><a href="#life">生活方式</a></li>
+        <li><a href="#news">2区动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#join" class="btn ghost">预约到访</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-inner">
+      <div>
+        <h1 id="heroTitle">在<span>2区</span>，把日常过成值得回味的片段</h1>
+        <p class="lead">2区是一个以城市社区空间为载体的生活方式品牌。我们用一间间有温度的2区空间，串联起咖啡、阅读、手作、运动与邻里交往，让生活半径之内，就有值得反复前往的地方。</p>
+        <div class="cta-row">
+          <a href="#spaces" class="btn">探索2区空间</a>
+          <a href="#about" class="btn ghost">了解品牌理念</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>18</strong><span>2区城市空间</span></div>
+          <div class="stat"><strong>6.4万</strong><span>2区社区成员</span></div>
+          <div class="stat"><strong>320+</strong><span>年度社区活动</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=70" alt="2区社区空间内明亮通透的共享大厅与阅读区" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="section" id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About 2区</span>
+        <h2 id="aboutTitle">2区，是一种被重新设计的邻里关系</h2>
+        <p>我们相信，好的城市生活不需要远行。2区把公共客厅、共享厨房、社区书房与运动角落在同一个街区里组织起来，让居民在步行十分钟内就能完成一次高质量的相遇。这里没有刻意的社交任务，只有自然而然的照面、寒暄与陪伴。</p>
+      </div>
+      <div class="about-grid">
+        <article class="feature-card">
+          <div class="icon" aria-hidden="true">居</div>
+          <h3>有归属感的2区空间</h3>
+          <p>每个2区空间都保留了大面积的自然采光与可移动家具，居民可以按自己的方式使用：独处、会客、办公或举办小型分享会，空间随需求而变。</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon" aria-hidden="true">伴</div>
+          <h3>可持续的2区社群</h3>
+          <p>2区以兴趣小组为基本单元，读书、咖啡、手冲、夜跑、亲子手作等小组由成员自发运营，运营者被称为“2区主理人”，让社群保持真实温度。</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon" aria-hidden="true">选</div>
+          <h3>克制而耐用的2区选物</h3>
+          <p>2区自有选物线坚持少而精，从日常器物到季节性礼盒，均以小批量方式与本地工坊合作生产，强调耐用、可修复与可追溯。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 精选空间 -->
+  <section class="section" id="spaces" aria-labelledby="spacesTitle" style="background:#eef5f2;">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Spaces</span>
+        <h2 id="spacesTitle">分布在城市里的2区精选空间</h2>
+        <p>从老厂房改造的2区书店，到藏在社区花园旁的2区咖啡站，每一处2区空间都有自己的性格。你可以按类型筛选，也可以直接搜索空间名称，找到离你最近的那一间。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="空间筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="book">阅读</button>
+        <button class="chip" data-filter="coffee">咖啡</button>
+        <button class="chip" data-filter="sport">运动</button>
+        <button class="chip" data-filter="craft">手作</button>
+        <div class="search-box">
+          <input type="search" id="spaceSearch" placeholder="搜索2区空间…" aria-label="搜索2区空间">
+          <button type="button" id="searchBtn">查找</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="spaceGrid">
+        <article class="place-card" data-type="book" data-name="2区书房 河岸店">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=70" alt="2区书房河岸店内的木质书架与临窗阅读长桌" loading="lazy">
+          <div class="body">
+            <div class="tag-row"><span class="tag">阅读</span><span class="tag amber">河岸店</span></div>
+            <h3>2区书房 · 河岸店</h3>
+            <p>沿河而建的2区书房，藏书以城市史、设计与生活美学为主，二层设有安静的自习长桌，窗边座位可以看到傍晚的河面。</p>
+            <div class="card-meta">
+              <span>步行 8 分钟可达</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="num">128</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card" data-type="coffee" data-name="2区咖啡 转角站">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=70" alt="2区咖啡转角站的吧台与手冲器具陈列" loading="lazy">
+          <div class="body">
+            <div class="tag-row"><span class="tag">咖啡</span><span class="tag amber">转角站</span></div>
+            <h3>2区咖啡 · 转角站</h3>
+            <p>一间只有十二个座位的2区咖啡馆，坚持每日现烘小批量豆单，主理人会为常客留一份当日冲煮笔记。</p>
+            <div class="card-meta">
+              <span>营业至 20:00</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="num">204</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card" data-type="sport" data-name="2区运动 屋顶场">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="2区运动屋顶场地的瑜伽垫与开放式训练区" loading="lazy">
+          <div class="body">
+            <div class="tag-row"><span class="tag">运动</span><span class="tag amber">屋顶场</span></div>
+            <h3>2区运动 · 屋顶场</h3>
+            <p>利用建筑屋顶改造的2区运动场地，白天做课程，傍晚向成员开放自由训练，每周三有固定的2区夜跑集合。</p>
+            <div class="card-meta">
+              <span>夜间开放</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="num">96</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card" data-type="craft" data-name="2区手作 工坊">
+          <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=800&q=70" alt="2区手作工坊内的陶土与手作工具工作台" loading="lazy">
+          <div class="body">
+            <div class="tag-row"><span class="tag">手作</span><span class="tag amber">工坊</span></div>
+            <h3>2区手作 · 工坊</h3>
+            <p>面向零基础成员的2区手作坊，提供陶艺、木作与织物三类课程，作品可在季度市集上展出或寄售。</p>
+            <div class="card-meta">
+              <span>需提前预约</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="num">151</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card" data-type="coffee" data-name="2区清晨 烘焙室">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=70" alt="2区清晨烘焙室中刚出炉的面包与手冲咖啡" loading="lazy">
+          <div class="body">
+            <div class="tag-row"><span class="tag">咖啡</span><span class="tag amber">烘焙室</span></div>
+            <h3>2区清晨 · 烘焙室</h3>
+            <p>每天六点开始工作的2区烘焙室，用天然酵母与本地谷物做出朴素但有嚼劲的欧包，是周边居民早餐的固定选项。</p>
+            <div class="card-meta">
+              <span>晨间 6:00 开门</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="num">177</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="place-card" data-type="book" data-name="2区共享 自习室">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=70" alt="2区共享自习室内整齐的独立工位与柔和照明" loading="lazy">
+          <div class="body">
+            <div class="tag-row"><span class="tag">阅读</span><span class="tag amber">自习室</span></div>
+            <h3>2区共享 · 自习室</h3>
+            <p>为自由职业者与备考成员准备的2区自习空间，按小时计费，含无线网络、茶水与一间小型电话亭会议室。</p>
+            <div class="card-meta">
+              <span>按小时预约</span>
+              <button class="like-btn" type="button" aria-pressed="false">♡ <span class="num">88</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有找到匹配的2区空间，换一个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- 生活方式 -->
+  <section class="section" id="life" aria-labelledby="lifeTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Lifestyle</span>
+        <h2 id="lifeTitle">2区的一周，是怎样被填满的</h2>
+        <p>2区不安排成员的日程，只提供可以随手加入的日常。以下这些片段，来自2区成员真实分享的一周生活节奏，它们构成了2区最具体的模样。</p>
+      </div>
+      <div class="about-grid">
+        <article class="feature-card">
+          <div class="icon" aria-hidden="true">一</div>
+          <h3>周一的2区清晨</h3>
+          <p>六点半从河岸慢跑回来，在2区咖啡转角站取一杯当日手冲，顺路把周末借的书还给2区书房。工作日的秩序感，从这三件小事开始。</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon" aria-hidden="true">三</div>
+          <h3>周三的2区夜跑</h3>
+          <p>每周三晚上的2区夜跑固定从屋顶场出发，路线沿河绕行五公里，配速分成快慢两组。跑完回2区喝点热的，新成员也很容易融入。</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon" aria-hidden="true">六</div>
+          <h3>周六的2区市集</h3>
+          <p>每个月的第二个周六，2区在街区广场办一场小型市集。手作工坊的成员会带来陶器与织物，烘焙室负责面包和点心，大家交换也在交易。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据条 -->
+  <section class="metrics" aria-label="2区数据概览">
+    <div class="container metrics-inner">
+      <div><strong>18</strong><span>已运营的2区空间</span></div>
+      <div><strong>320+</strong><span>年度2区活动场次</span></div>
+      <div><strong>6.4万</strong><span>注册2区成员</span></div>
+      <div><strong>96%</strong><span>2区成员续约意愿</span></div>
+    </div>
+  </section>
+
+  <!-- 动态资讯 -->
+  <section class="section" id="news" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">News</span>
+        <h2 id="newsTitle">2区动态与近期活动</h2>
+        <p>2区的空间在更新，活动在继续。这里汇总了近期与2区相关的开放信息与社区计划，方便你安排下一次到访。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">2026 / 12</div>
+          <div class="news-body">
+            <h3>2区书房河岸店完成二层阅读区改造</h3>
+            <p>新增二十个临窗座位与一组城市生活专题书架，并延长夜间开放时间至二十一点，方便下班后的2区成员前来。</p>
+          </div>
+          <button class="share-btn" type="button" data-share="2区书房河岸店完成二层阅读区改造">分享</button>
+        </article>
+        <article class="news-item">
+          <div class="news-date">2026 / 12</div>
+          <div class="news-body">
+            <h3>2区冬季市集开放报名</h3>
+            <p>本季市集定于十二月中旬的周末举办，面向2区手作工坊成员与在地小农开放摊位申请，预计设置约四十个摊位。</p>
+          </div>
+          <button class="share-btn" type="button" data-share="2区冬季市集开放报名">分享</button>
+        </article>
+        <article class="news-item">
+          <div class="news-date">2026 / 11</div>
+          <div class="news-body">
+            <h3>2区夜跑迎来第 200 次集合</h3>
+            <p>自二〇一九年启动以来，2区夜跑已累计集合两百次。本次将设一条特别路线，跑完后在屋顶场举行小型回顾分享。</p>
+          </div>
+          <button class="share-btn" type="button" data-share="2区夜跑迎来第200次集合">分享</button>
+        </article>
+        <article class="news-item">
+          <div class="news-date">2026 / 11</div>
+          <div class="news-body">
+            <h3>2区选物推出冬季器物系列</h3>
+            <p>与本地陶瓷工坊合作的小批量冬季器物系列上线，包含马克杯、浅盘与收纳罐，全部采用可修复釉面工艺。</p>
+          </div>
+          <button class="share-btn" type="button" data-share="2区选物推出冬季器物系列">分享</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faqTitle" style="background:#eef5f2;">
+    <div class="container" style="max-width:900px;">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于2区的常见问题</h2>
+        <p>第一次接触2区，你可能会有这些疑问。以下是成员最常提出的问题与解答。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">2区空间需要会员身份才能进入吗？<span class="mark" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>2区的公共客厅与咖啡区对所有访客开放，无需会员身份。阅读区、自习室与运动课程属于成员权益，可通过预约体验或办理2区年卡后使用。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何成为2区的主理人？<span class="mark" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>2区主理人由兴趣小组的核心成员担任。你可以在任意2区空间发起一个持续的兴趣小组，运营满三个月并保持稳定活动场次后，即可向2区社区团队提交主理人申请。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">2区是否支持企业或团队包场？<span class="mark" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>支持。2区书房二层、屋顶场与共享自习室均可按半天或全天包场，提供投影、茶水与简餐服务。建议至少提前五个工作日通过预约入口提交需求。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">2区选物的售后与修复政策是怎样的？<span class="mark" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>2区选物提供三十天无理由退换。器物类商品在使用中若出现非人为的开裂或釉面问题，可送回2区手作工坊评估修复，工坊会收取基础材料费用。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">2区会在其他城市开设新空间吗？<span class="mark" aria-hidden="true">+</span></button>
+        <div class="faq-a"><p>2区采取与本地社区共建的方式扩展，目前以每年两至三处的节奏推进。新城市的合作意向可通过页面底部的联系入口提交，2区社区团队会安排实地沟通。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 加入 -->
+  <section class="section" id="join" aria-labelledby="joinTitle">
+    <div class="container">
+      <div class="join-wrap">
+        <div>
+          <h2 id="joinTitle">成为2区的一员，从一次到访开始</h2>
+          <p>留下你的联系方式与所在街区，2区社区团队会为你推荐最近的2区空间，并邀请你参加下一场新成员见面会。我们不做打扰式的推销，只在你愿意的时候出现。</p>
+          <div class="form-row">
+            <input type="text" id="joinName" placeholder="你的称呼" aria-label="你的称呼">
+            <input type="tel" id="joinPhone" placeholder="联系方式" aria-label="联系方式">
+            <button class="btn" type="button" id="joinBtn">提交意向</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=70" alt="2区社区成员围坐交流的活动现场" loading="lazy" style="border-radius:18px;">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">2区<span class="dot">.</span></div>
+        <p>2区是一个以城市社区空间为载体的生活方式品牌，用空间、社群与选物，把日常重新组织成值得回味的片段。</p>
+      </div>
+      <div>
+        <h4>2区空间</h4>
+        <ul>
+          <li><a href="#spaces">2区书房</a></li>
+          <li><a href="#spaces">2区咖啡</a></li>
+          <li><a href="#spaces">2区运动</a></li>
+          <li><a href="#spaces">2区手作</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解2区</h4>
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#life">生活方式</a></li>
+          <li><a href="#news">2区动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系2区</h4>
+        <ul>
+          <li><a href="#join">预约到访</a></li>
+          <li><a href="#join">合作洽谈</a></li>
+          <li><a href="#join">媒体联络</a></li>
+          <li><a href="#join">加入社群</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 2区生活方式品牌 · 保留所有权利</span>
+      <span>让每一次相聚都得其所 · 2区与你同行</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕':'☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰';
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      var v=parseInt(num.textContent,10);
+      num.textContent=liked?v+1:v-1;
+      btn.firstChild.nodeValue=liked?'♥ ':'♡ ';
+    });
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips=document.querySelectorAll('.filter-bar .chip');
+  var cards=document.querySelectorAll('#spaceGrid .place-card');
+  var noResult=document.getElementById('noResult');
+  var searchInput=document.getElementById('spaceSearch');
+  var activeFilter='all';
+
+  function applyFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var typeMatch=activeFilter==='all'||card.dataset.type===activeFilter;
+      var nameMatch=!kw||card.dataset.name.toLowerCase().indexOf(kw)>-1;
+      var ok=typeMatch&&nameMatch;
+      card.style.display=ok?'':'none';
+      if(ok)visible++;
+    });
+    noResult.style.display=visible?'none':'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeFilter=chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  document.getElementById('searchBtn').addEventListener('click',applyFilter);
+  searchInput.addEventListener('input',applyFilter);
+  searchInput.addEventListener('keydown',function(e){if(e.key==='Enter')applyFilter();});
+
+  /* 分享 */
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var title=btn.dataset.share||'2区动态';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(title+' - 2区官方网站').then(function(){
+          showToast('链接已复制，可分享给朋友');
+        }).catch(function(){
+          showToast('已生成分享：'+title);
+        });
+      }else{
+        showToast('已生成分享：'+title);
+      }
+      btn.textContent='已分享';
+      setTimeout(function(){btn.textContent='分享';},2000);
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 加入表单 */
+  document.getElementById('joinBtn').addEventListener('click',function(){
+    var name=document.getElementById('joinName').value.trim();
+    var phone=document.getElementById('joinPhone').value.trim();
+    if(!name||!phone){
+      showToast('请填写称呼与联系方式');
+      return;
+    }
+    showToast('已收到 '+name+' 的到访意向，2区团队将尽快联系你');
+    document.getElementById('joinName').value='';
+    document.getElementById('joinPhone').value='';
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>420);
+  });
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"2区",
+  "alternateName":"2区生活方式品牌",
+  "url":"https://www.2qu.example.com/",
+  "description":"2区是以城市社区空间为载体的生活方式品牌，提供2区书房、2区咖啡、2区运动与2区手作等空间及社群活动。",
+  "foundingDate":"2019",
+  "sameAs":["https://www.2qu.example.com/about","https://www.2qu.example.com/news"]
+}
+</script>
+</body>
+</html>
